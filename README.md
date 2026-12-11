@@ -4,7 +4,7 @@ Reusable, production-quality full-stack starter template for hackathons.
 
 ## Stack
 - **Client (`client/`)**: React + Vite (JavaScript), Tailwind CSS, React Router, Axios, configured for shadcn/ui.
-- **Server (`server/`)**: Node.js + Express (ES modules), Zod, CORS, Dotenv, native `node --watch`.
+- **Server (`server/`)**: Node.js + Express (ES modules), Zod, CORS, Dotenv, Supabase (`@supabase/supabase-js`), native `node --watch`.
 
 ---
 
@@ -38,17 +38,21 @@ Reusable, production-quality full-stack starter template for hackathons.
         ├── app.js
         ├── index.js
         ├── config/
-        │   └── env.js
+        │   ├── env.js
+        │   └── supabase.js
         ├── controllers/
-        │   └── health.controller.js
+        │   ├── health.controller.js
+        │   └── items.controller.js
         ├── middleware/
         │   ├── errorHandler.js
         │   └── notFoundHandler.js
         ├── routes/
         │   ├── health.routes.js
+        │   ├── items.routes.js
         │   └── index.js
         ├── services/
-        │   └── health.service.js
+        │   ├── health.service.js
+        │   └── items.service.js
         └── utils/
             ├── asyncHandler.js
             └── response.js
@@ -68,6 +72,7 @@ Reusable, production-quality full-stack starter template for hackathons.
    ```bash
    cp .env.example .env
    ```
+   *Make sure `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are populated.*
 3. Install dependencies:
    ```bash
    npm install
@@ -77,7 +82,6 @@ Reusable, production-quality full-stack starter template for hackathons.
    npm run dev
    ```
    Server starts at `http://localhost:5000` with watch mode enabled (`node --watch`).
-   Health check endpoint: `http://localhost:5000/api/health`
 
 ---
 
@@ -99,7 +103,27 @@ Reusable, production-quality full-stack starter template for hackathons.
    ```bash
    npm run dev
    ```
-   Client will run at `http://localhost:5173` and query the backend health check endpoint.
+   Client will run at `http://localhost:5173`.
+
+---
+
+## API Reference
+
+All responses follow the standard JSON envelope: `{ success: boolean, data: any, error: string | null }`.
+
+### Health
+- `GET /api/health`: System health and uptime.
+
+### Items (`/api/items`)
+Operating on table `items` (`id`, `title`, `description`, `status`, `created_at`):
+
+| Method | Endpoint | Query / Body | Description |
+|---|---|---|---|
+| `GET` | `/api/items` | `?search=<title>` (optional) | List items (ordered by `created_at` desc, optional title filter) |
+| `GET` | `/api/items/:id` | Params: `id` | Get single item by ID (404 if not found) |
+| `POST` | `/api/items` | `{ title, description?, status? }` | Create item (`status` must be `active` or `done`, defaults to `active`) |
+| `PUT` | `/api/items/:id` | `{ title?, description?, status? }` | Update item by ID (at least one field required, 404 if not found) |
+| `DELETE` | `/api/items/:id` | Params: `id` | Delete item by ID (404 if not found) |
 
 ---
 

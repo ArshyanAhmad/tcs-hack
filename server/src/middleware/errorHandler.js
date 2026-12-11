@@ -3,8 +3,12 @@ import { sendResponse } from '../utils/response.js';
 
 export const errorHandler = (err, req, res, _next) => {
   if (err instanceof ZodError) {
+    const formattedError = err.errors
+      .map((e) => (e.path.length > 0 ? `${e.path.join('.')}: ${e.message}` : e.message))
+      .join(', ');
+
     return sendResponse(res, 400, {
-      error: 'Validation Error',
+      error: formattedError || 'Validation Error',
       data: err.errors,
     });
   }
