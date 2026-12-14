@@ -9,4 +9,8 @@ export const config = {
     url: process.env.SUPABASE_URL || '',
     secretKey: process.env.SUPABASE_SECRET_KEY || '',
   },
+  geminiApiKey: process.env.GEMINI_API_KEY || '',
+  similarityThreshold: process.env.SIMILARITY_THRESHOLD
+    ? parseFloat(process.env.SIMILARITY_THRESHOLD)
+    : 0.63,
 };

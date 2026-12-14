@@ -5,9 +5,12 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "seed": "node scripts/seed.js",
+    "scores": "node scripts/scores.js"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@supabase/supabase-js": "^2.120.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
