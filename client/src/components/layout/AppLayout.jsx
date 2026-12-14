@@ -7,14 +7,15 @@ export const AppLayout = () => {
   const location = useLocation();
 
   const getPageTitle = () => {
-    if (location.pathname === '/') return 'Dashboard';
-    if (location.pathname.startsWith('/items')) return 'Items Management';
-    return 'TCS Hackathon';
+    if (location.pathname === '/') return 'AI Opportunity Mapper';
+    if (location.pathname.startsWith('/knowledge-base'))
+      return 'Knowledge Base Explorer';
+    return 'Syllabus to Solutions';
   };
 
   const navItems = [
     {
-      name: 'Dashboard',
+      name: 'AI Mapper',
       path: '/',
       end: true,
       icon: (
@@ -28,14 +29,14 @@ export const AppLayout = () => {
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
           />
         </svg>
       ),
     },
     {
-      name: 'Items',
-      path: '/items',
+      name: 'Knowledge Base',
+      path: '/knowledge-base',
       end: false,
       icon: (
         <svg
@@ -48,7 +49,7 @@ export const AppLayout = () => {
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
           />
         </svg>
       ),
@@ -77,15 +78,15 @@ export const AppLayout = () => {
           {/* Brand Header */}
           <div className="h-16 flex items-center justify-between px-6 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center text-white font-bold text-sm">
-                T
+              <div className="h-8 w-8 rounded-lg bg-slate-900 flex items-center justify-center text-white font-bold text-sm shadow-xs">
+                S
               </div>
               <div>
-                <span className="font-semibold text-sm tracking-tight text-slate-900">
-                  TCS Starter
+                <span className="font-bold text-sm tracking-tight text-slate-900 block leading-tight">
+                  Syllabus to Solutions
                 </span>
-                <span className="block text-[11px] text-slate-400 font-mono">
-                  v1.0.0
+                <span className="text-[11px] text-slate-400 font-medium block">
+                  AI Opportunity Mapper
                 </span>
               </div>
             </div>
@@ -107,9 +108,9 @@ export const AppLayout = () => {
                 end={item.end}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-slate-900 text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`
                 }
@@ -122,9 +123,11 @@ export const AppLayout = () => {
         </div>
 
         {/* Footer info in sidebar */}
-        <div className="p-4 border-t border-slate-100 text-xs text-slate-400">
-          <p className="font-medium text-slate-600">3-Hour Hackathon Kit</p>
-          <p className="mt-0.5">React + Express + Supabase</p>
+        <div className="p-4 border-t border-slate-100 text-xs text-slate-400 space-y-1">
+          <p className="font-semibold text-slate-700">TCS Hackathon 2026</p>
+          <p className="text-[11px] text-slate-500">
+            Semantic Search + Gemini RAG
+          </p>
         </div>
       </aside>
 
@@ -154,21 +157,21 @@ export const AppLayout = () => {
                 />
               </svg>
             </button>
-            <h1 className="text-base md:text-lg font-semibold text-slate-900">
+            <h1 className="text-base md:text-lg font-bold text-slate-900">
               {getPageTitle()}
             </h1>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              API Connected
+              Gemini RAG Active
             </span>
           </div>
         </header>
 
         {/* Content Outlet */}
-        <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto">
           <Outlet />
         </main>
       </div>

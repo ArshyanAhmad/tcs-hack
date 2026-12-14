@@ -1,8 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppLayout from '@/components/layout/AppLayout';
-import DashboardPage from '@/pages/DashboardPage';
-import ItemsPage from '@/pages/ItemsPage';
+import SearchPage from '@/pages/SearchPage';
+import KnowledgeBasePage from '@/pages/KnowledgeBasePage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 export function App() {
@@ -10,8 +10,8 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<AppLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="items" element={<ItemsPage />} />
+          <Route index element={<SearchPage />} />
+          <Route path="knowledge-base" element={<KnowledgeBasePage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
